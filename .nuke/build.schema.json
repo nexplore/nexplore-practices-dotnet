@@ -25,20 +25,13 @@
       "type": "string",
       "enum": [
         "AnalyzeDotNet",
-        "AnalyzeNg",
         "BuildDotNet",
-        "BuildKtBeStorybook",
-        "BuildNg",
         "BuildPackAll",
         "Clean",
         "PackDotNet",
-        "PackKtBeStorybook",
-        "PackNg",
         "PublishAll",
-        "PublishNpm",
         "PublishNuGet",
-        "TestDotNet",
-        "TestNg"
+        "TestDotNet"
       ]
     },
     "Verbosity": {
@@ -112,14 +105,6 @@
   "allOf": [
     {
       "properties": {
-        "NpmPreReleaseRegistry": {
-          "type": "string",
-          "description": "Pre-release NPM registry"
-        },
-        "NpmPublicReleaseRegistry": {
-          "type": "string",
-          "description": "Public release NPM registry"
-        },
         "NuGetPreReleaseSource": {
           "type": "string",
           "description": "Pre-release NuGet source"

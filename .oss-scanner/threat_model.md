@@ -2,9 +2,9 @@
 
 ## What this project does and where untrusted input enters
 
-Nexplore Practices is a set of reusable libraries, not a deployed application. There are .NET libraries in
-`dotnet/src/` (NuGet `Nexplore.Practices.*`, targeting net8.0, net9.0 and net10.0) and Angular libraries in `ng/`
-(npm `@nexplore/practices-*`). Downstream ASP.NET Core + Angular business applications consume them. A flaw here
+Nexplore Practices is a set of reusable libraries, not a deployed application. It consists of .NET libraries in
+`dotnet/src/` (NuGet `Nexplore.Practices.*`, targeting net8.0, net9.0 and net10.0). Downstream ASP.NET Core
+business applications consume them. A flaw here
 affects every application that uses the affected component in its normal, documented way.
 
 Treat these as attacker-controlled:
@@ -18,8 +18,6 @@ Treat these as attacker-controlled:
 - **Strings and data that applications pass in from end users**: mail subjects, HTML bodies and recipients
   (`Nexplore.Practices.Mail`), cell values written to Excel exports (`Nexplore.Practices.Syncfusion.Excel`), and
   image bytes and text rendered into PDFs (`Nexplore.Practices.Syncfusion.Pdf`).
-- **In the Angular libraries**: any value that can come from end users or the backend and is rendered or used as
-  a URL (dialog messages, navigation links, list/filter state, log configuration read from `localStorage`).
 
 Trusted: application configuration (`appsettings*.json`, environment variables, `IOptions<>`), the developer
 who writes the consuming application's code, route definitions, deployment operators, and anyone who can run
@@ -36,39 +34,29 @@ Most important:
 - `dotnet/src/Nexplore.Practices.Core/Security`: encryption and salt/hash services.
 - `dotnet/src/Nexplore.Practices.Mail`: header injection, `data:` URI to attachment conversion, recipient handling,
   and personal data in logs.
-- Angular `ng/practices-ui*`: XSS through HTML bindings (e.g. dialogs with `treatMessageAsHtml`) and unsafe URLs
-  (`javascript:`) in navigation, `href`, `window.open` and `window.location`.
 
 Lower priority (still in scope):
 - `Nexplore.Practices.Syncfusion.Excel` / `.Pdf` (export only; check formula/CSV injection and image decoding of
-  untrusted bytes), `Nexplore.Practices.File`, `Nexplore.Practices.Serilog`, `Nexplore.Practices.Configuration`,
-  the other `ng/practices-ng-*` utility libraries.
-- The sample apps `ng/samples` and `ng/samples-ktbe`. They are not deployed for production, but developers copy their
-  patterns into applications, so an insecure usage pattern demonstrated there matters. Report the sample issue
-  together with the library behavior it relies on.
+  untrusted bytes), `Nexplore.Practices.File`, `Nexplore.Practices.Serilog`, `Nexplore.Practices.Configuration`.
 
 Out of scope:
 - `Nexplore.Practices.CommandLine*`: developer and deployment-time CLI tools (code generation, resx sorting, DB
   migrations). Whoever runs them is trusted.
-- Storybook stories, `ng/tools` (Nx generators), `build/` (NUKE build),
-  `.github/`, `docs/`, and test projects, except as a place to put reproducers.
-- Vulnerabilities in third-party dependencies (Syncfusion, MailKit, ImageSharp, Angular, EF Core …), unless this
+- `build/` (NUKE build), `.github/`, `docs/`, and test projects, except as a place to put reproducers.
+- Vulnerabilities in third-party dependencies (Syncfusion, MailKit, ImageSharp, EF Core …), unless this
   code uses them in an insecure way.
 
 ## How to exercise it
 
-- The image builds the whole .NET solution (Debug) and all Angular projects, including the sample apps. Source is in
-  `/src`.
+- The image builds the whole .NET solution (Debug). Source is in `/src`.
 - `practices-test-dotnet` rebuilds and runs `dotnet/tests/Nexplore.Practices.Tests.Unit` offline
   (pass extra `dotnet test` arguments, e.g. `--filter`, `--framework net10.0`).
-- `practices-test-ng` runs the Jest tests of all Angular projects offline (pass extra Nx arguments, e.g.
-  `--projects=practices-ui-ktbe`).
 - Unit tests use `Microsoft.AspNetCore.TestHost` and the EF Core InMemory provider. Put reproducers there.
 - `dotnet/tests/Nexplore.Practices.Tests.Integration` needs SQL Server through Testcontainers (Docker) and **cannot
   run** in the offline audit environment. Read it to see how components are wired together, but do not depend
   on it to reproduce anything.
 - No Syncfusion license key is provided. Syncfusion may add evaluation notices to its output, which is expected.
-- No network access: use only the NuGet and npm packages already restored in the image.
+- No network access: use only the NuGet packages already restored in the image.
 
 ## How you rate severity
 
@@ -92,8 +80,8 @@ documentation or defaults steer developers into it.
 ## Reports and patches
 
 For each finding, include: affected file/line, the entry point in a consuming app, required configuration, a
-self-contained reproducer (preferably an NUnit test in `Nexplore.Practices.Tests.Unit` or a Jest spec next to the
-affected Angular component), expected vs. observed behavior, and the impact. Suggest a minimal patch plus a
+self-contained reproducer (preferably an NUnit test in `Nexplore.Practices.Tests.Unit`), expected vs. observed
+behavior, and the impact. Suggest a minimal patch plus a
 regression test. Do not change public API signatures unless necessary, and keep net8.0/net9.0/net10.0 multi-targeting
 working.
 

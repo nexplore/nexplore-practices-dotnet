@@ -12,7 +12,7 @@ template: |
 
   $CHANGES
 
-  Packages are hosted here: https://github.com/orgs/nexplore/packages?repo_name=nexplore-practices
+  Packages are hosted here: https://github.com/orgs/nexplore/packages?repo_name=nexplore-practices-dotnet
   **Full Changelog**: https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...$RESOLVED_VERSION
 
 categories:

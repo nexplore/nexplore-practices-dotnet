@@ -1,11 +1,8 @@
-using System;
-using System.IO;
 using Nexplore.Practices.Build.Helpers;
 using Nuke.Common;
 using Nuke.Common.CI.GitHubActions;
 using Nuke.Common.IO;
 using Nuke.Common.Tools.DotNet;
-using Nuke.Common.Tools.Npm;
 
 namespace Nexplore.Practices.Build;
 
@@ -15,9 +12,6 @@ partial class Build
 
     [Parameter("Public release NuGet source")] readonly string NuGetPublicReleaseSource = "https://nuget.pkg.github.com/nexplore/index.json";
     [Parameter("Pre-release NuGet source")] readonly string NuGetPreReleaseSource = "https://nuget.pkg.github.com/nexplore/index.json";
-
-    [Parameter("Public release NPM registry")] readonly string NpmPublicReleaseRegistry = "https://npm.pkg.github.com";
-    [Parameter("Pre-release NPM registry")] readonly string NpmPreReleaseRegistry = "https://npm.pkg.github.com";
 
     // GITHUB_TOKEN of the workflow run (requires 'packages: write'), no PAT needed
     static string GitHubToken => GitHubActions.Instance?.Token.NotNull("GITHUB_TOKEN env variable not set, used to push packages.");
@@ -51,49 +45,6 @@ partial class Build
             }
         });
 
-    Target PublishNpm => _ => _
-        .Requires(() => PublishArtifactsDirectory)
-        .Requires(() => NpmPublicReleaseRegistry)
-        .Requires(() => NpmPreReleaseRegistry)
-        .Executes(() =>
-        {
-            var isPublicRelease = GitVersion.IsPublicRelease();
-
-            var registryUrl = isPublicRelease
-                ? NpmPublicReleaseRegistry
-                : NpmPreReleaseRegistry;
-
-            var apiKey = GitHubToken;
-
-            var npmPackageDirectory = AbsolutePath.Create(PublishArtifactsDirectory) / "npm";
-            var npmPackages = npmPackageDirectory.GlobFiles("*.zip");
-
-            Assert.NotEmpty(npmPackages, $"No NPM packages found in {npmPackageDirectory}");
-
-            foreach (var package in npmPackages)
-            {
-                var zipName = Path.GetFileName(package);
-                var projectName = zipName[..zipName.IndexOf('.')];
-                var projectDir = npmPackageDirectory / projectName;
-
-                package.UnZipTo(projectDir);
-
-                // Set .npmrc per project according to configuration
-                var npmrc = $@"
-                   registry={registryUrl}
-                   //{new Uri(registryUrl).Host}/:_authToken={apiKey}
-                   ";
-                File.WriteAllText(projectDir / ".npmrc", npmrc);
-
-                // npm 11 refuses to publish a prerelease without an explicit dist-tag
-                var publishArguments = isPublicRelease
-                    ? "publish"
-                    : "publish --tag prerelease";
-
-                NpmTasks.Npm(publishArguments, workingDirectory: projectDir);
-            }
-        });
-
     Target PublishAll => _ => _
-        .DependsOn(PublishNuGet, PublishNpm);
+        .DependsOn(PublishNuGet);
 }
