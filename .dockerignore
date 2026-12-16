@@ -1,0 +1,4 @@
+# .git stays in the context: the OSS scanner proposes patches against the checkout in the image.
+**/bin
+**/obj
+.nuke/temp

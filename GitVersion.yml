@@ -1,0 +1,17 @@
+workflow: GitHubFlow/v1
+mode: ContinuousDelivery
+strategies: ["TaggedCommit", "ConfiguredNextVersion"]
+next-version: 14.0.0
+tag-prefix: ""
+branches:
+  feature:
+    label: "alpha-{BranchName}"
+  pull-request:
+    label: "beta"
+  main:
+    label: "rc"
+  support:
+    label: "rc"
+    regex: "^support/"
+    increment: "Patch"
+
