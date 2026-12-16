@@ -15,7 +15,7 @@ partial class Build : NukeBuild
     [GitVersion(UpdateBuildNumber = false)] readonly GitVersion GitVersion;
 
     private readonly Solution DotNetSolution =
-        (RootDirectory / "dotnet/Nexplore.Practices.sln").ReadSolution();
+        (RootDirectory / "Nexplore.Practices.sln").ReadSolution();
 
     private AbsolutePath OutputDirectory => TemporaryDirectory / "output";
     private AbsolutePath TestResultDirectory => TemporaryDirectory / "test-results";

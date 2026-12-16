@@ -4,7 +4,7 @@
 set -euo pipefail
 cd /src
 
-project=dotnet/tests/Nexplore.Practices.Tests.Unit/Nexplore.Practices.Tests.Unit.csproj
+project=tests/Nexplore.Practices.Tests.Unit/Nexplore.Practices.Tests.Unit.csproj
 build_args=()
 args=("$@")
 for ((i = 0; i < ${#args[@]}; i++)); do

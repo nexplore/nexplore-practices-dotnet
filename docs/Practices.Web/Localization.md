@@ -16,7 +16,7 @@ you can configure the `LocalizationController` to provide relevant translations 
 
 To automatically get the resources in the correct language, you have to set the correct UI Culture according to the provided documentation above.
 
-Practices implements a custom `IStringLocalizer` for resource files, which is capable of formatting template literals such as `Foo {{ bar }}` to improve the reusability of resource strings (see [`StringLocalizerWithFormat`](/Backend/src/Nexplore.Practices.Web/Localization/StringLocalizerWithFormat.cs)). It also allows to use and configure a fallback resource (see [`StringLocalizerWithFallback`](/Backend/src/Nexplore.Practices.Web/Localization/StringLocalizerWithFallback.cs)
+Practices implements a custom `IStringLocalizer` for resource files, which is capable of formatting template literals such as `Foo {{ bar }}` to improve the reusability of resource strings (see [`StringLocalizerWithFormat`](../../src/Nexplore.Practices.Web/Localization/StringLocalizerWithFormat.cs)). It also allows to use and configure a fallback resource (see [`StringLocalizerWithFallback`](../../src/Nexplore.Practices.Web/Localization/StringLocalizerWithFallback.cs)
 
 ## Frontend resources configuration
 

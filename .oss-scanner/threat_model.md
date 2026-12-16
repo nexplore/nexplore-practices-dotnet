@@ -3,7 +3,7 @@
 ## What this project does and where untrusted input enters
 
 Nexplore Practices is a set of reusable libraries, not a deployed application. It consists of .NET libraries in
-`dotnet/src/` (NuGet `Nexplore.Practices.*`, targeting net8.0, net9.0 and net10.0). Downstream ASP.NET Core
+`src/` (NuGet `Nexplore.Practices.*`, targeting net8.0, net9.0 and net10.0). Downstream ASP.NET Core
 business applications consume them. A flaw here
 affects every application that uses the affected component in its normal, documented way.
 
@@ -26,13 +26,13 @@ the CLI tools.
 ## Components that matter most / least
 
 Most important:
-- `dotnet/src/Nexplore.Practices.Web`: exception handlers and filters (information disclosure through problem
+- `src/Nexplore.Practices.Web`: exception handlers and filters (information disclosure through problem
   details and stack traces), input formatters, cookie and session handling (Data Protection, compression,
   cookie flags), localization endpoints, the unit-of-work middleware, the SPA fallback.
-- `dotnet/src/Nexplore.Practices.EntityFramework`: query building from `QueryParams` (expression injection, access
+- `src/Nexplore.Practices.EntityFramework`: query building from `QueryParams` (expression injection, access
   to non-public or navigation properties, unbounded paging), repositories, auditing, Data Protection key storage.
-- `dotnet/src/Nexplore.Practices.Core/Security`: encryption and salt/hash services.
-- `dotnet/src/Nexplore.Practices.Mail`: header injection, `data:` URI to attachment conversion, recipient handling,
+- `src/Nexplore.Practices.Core/Security`: encryption and salt/hash services.
+- `src/Nexplore.Practices.Mail`: header injection, `data:` URI to attachment conversion, recipient handling,
   and personal data in logs.
 
 Lower priority (still in scope):
@@ -49,10 +49,10 @@ Out of scope:
 ## How to exercise it
 
 - The image builds the whole .NET solution (Debug). Source is in `/src`.
-- `practices-test-dotnet` rebuilds and runs `dotnet/tests/Nexplore.Practices.Tests.Unit` offline
+- `practices-test-dotnet` rebuilds and runs `tests/Nexplore.Practices.Tests.Unit` offline
   (pass extra `dotnet test` arguments, e.g. `--filter`, `--framework net10.0`).
 - Unit tests use `Microsoft.AspNetCore.TestHost` and the EF Core InMemory provider. Put reproducers there.
-- `dotnet/tests/Nexplore.Practices.Tests.Integration` needs SQL Server through Testcontainers (Docker) and **cannot
+- `tests/Nexplore.Practices.Tests.Integration` needs SQL Server through Testcontainers (Docker) and **cannot
   run** in the offline audit environment. Read it to see how components are wired together, but do not depend
   on it to reproduce anything.
 - No Syncfusion license key is provided. Syncfusion may add evaluation notices to its output, which is expected.
@@ -91,4 +91,4 @@ working.
   updates are handled separately).
 - Missing security features that belong to the consuming application (authentication setup, CORS policy,
   CSP/security headers, rate limiting), unless a library component actively weakens them.
-- Hard-coded test credentials, keys or connection strings inside `dotnet/tests/`.
+- Hard-coded test credentials, keys or connection strings inside `tests/`.

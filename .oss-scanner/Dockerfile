@@ -24,8 +24,8 @@ RUN curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh \
 COPY . /src
 WORKDIR /src
 
-RUN dotnet restore dotnet/Nexplore.Practices.sln -p:NuGetAudit=false \
-    && dotnet build dotnet/Nexplore.Practices.sln --no-restore --configuration Debug --disable-build-servers \
+RUN dotnet restore Nexplore.Practices.sln -p:NuGetAudit=false \
+    && dotnet build Nexplore.Practices.sln --no-restore --configuration Debug --disable-build-servers \
     && dotnet build-server shutdown
 
 RUN chmod +x .oss-scanner/practices-test-dotnet \
