@@ -3,7 +3,7 @@
 The versioning of Nexplore.Practices is not bound to specific release policies of frameworks like .NET.
 
 All packages from this repository are released in sync, even if certain packages have not changed.
-You can track changes of specific packages in the [Changelog](../CHANGELOG.md).
+You can track changes in the [GitHub release notes](https://github.com/nexplore/nexplore-practices-dotnet/releases).
 This simplifies the reasoning regarding compatibility between the different packages.
 
 ## Version Format
@@ -48,5 +48,5 @@ Code in Nexplore.Practices.EntityFramwork should only directly use features that
 
 ## Best Practices
 
--   Clearly document breaking changes in the changelog by prepending the change with `_BREAKING_`
+-   Clearly mark breaking changes by ticking "Breaking change?" in the pull request description. This applies the label `impact:breaking-change` and lists the change under "Breaking Changes" in the release notes
 -   Group breaking changes to prevent multiple major version bumps in short succession

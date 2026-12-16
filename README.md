@@ -8,9 +8,9 @@ The Angular libraries live in [nexplore/nexplore-practices](https://github.com/n
 
 The documentation for Practices can be found [here](./docs/Documentation.md).
 
-## Backend Projects
+## Packages
 
-The following backend packages are available:
+The following packages are available:
 
 - [Nexplore.Practices.CommandLine](./dotnet/src/Nexplore.Practices.CommandLine/) - System.CommandLine DI enabling extension
 - [Nexplore.Practices.CommandLine.Code](./dotnet/src/Nexplore.Practices.CommandLine.Code/) - Practices.CommandLine extensions for code generation/manupulation extensions to
@@ -31,4 +31,4 @@ See [CONTRIBUTING](./CONTRIBUTING.md)
 
 ## Versioning
 
-See [Versioning](./docs/Versioning.md) for the versioning strategy and [CHANGELOG](./CHANGELOG.md) for the history of changes.
+See [Versioning](./docs/Versioning.md) for the versioning strategy and the [GitHub release notes](https://github.com/nexplore/nexplore-practices-dotnet/releases) for the changes of each release.
