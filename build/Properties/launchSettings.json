@@ -7,10 +7,6 @@
         "PackDotNet": {
             "commandName": "Project",
             "commandLineArgs": "PackDotNet"
-        },
-        "PackNg": {
-            "commandName": "Project",
-            "commandLineArgs": "PackNg"
         }
     }
 }
