@@ -1,0 +1,79 @@
+# Minimal release-drafter config, inspired by OpenDevicePartnership/patina.
+# Categorizes merged PRs by the impact:* / type:* labels applied by the labeler.
+# Used by .github/workflows/release-drafter.yaml.
+
+name-template: '$RESOLVED_VERSION'
+tag-template: '$RESOLVED_VERSION'
+commitish: refs/heads/main
+filter-by-commitish: true
+
+template: |
+  # What's Changed
+
+  $CHANGES
+
+  Packages are hosted here: https://github.com/orgs/nexplore/packages?repo_name=nexplore-practices-dotnet
+  **Full Changelog**: https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...$RESOLVED_VERSION
+
+categories:
+  - title: '⚠️ Breaking Changes'
+    when:
+      labels:
+        - 'impact:breaking-change'
+  - title: '🚀 Features & ✨ Enhancements'
+    when:
+      labels:
+        - 'type:enhancement'
+        - 'type:feature-request'
+  - title: '🐛 Bug Fixes'
+    when:
+      labels:
+        - 'type:bug'
+  - title: '🔐 Security Impacting'
+    when:
+      labels:
+        - 'impact:security'
+  - title: '📖 Documentation'
+    when:
+      labels:
+        - 'type:documentation'
+  - title: '🧪 Tests'
+    when:
+      labels:
+        - 'impact:testing'
+
+  # type: version-resolver categories only affect the bump, not the changelog.
+  - type: version-resolver
+    semver-increment: major
+    when:
+      labels:
+        - 'semver:major'
+        - 'impact:breaking-change'
+  - type: version-resolver
+    semver-increment: minor
+    when:
+      labels:
+        - 'semver:minor'
+        - 'type:enhancement'
+        - 'type:feature-request'
+  - type: version-resolver
+    semver-increment: patch
+    when:
+      labels:
+        - 'semver:patch'
+        - 'impact:non-functional'
+        - 'type:bug'
+        - 'type:documentation'
+  # No `when` → default increment when nothing else matches (was `default: patch`).
+  - type: version-resolver
+    semver-increment: patch
+
+# Title and PR number only: a PR with several category labels is listed in each of those
+# categories, so including the PR body repeats the whole description. Authors are not mentioned.
+change-template: '- $TITLE (#$NUMBER)'
+
+change-title-escapes: '\<*_&@' # Note: @ is added to disable mentions
+
+exclude-contributors:
+  - 'github-actions[bot]'
+  - 'dependabot[bot]'

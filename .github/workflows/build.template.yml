@@ -1,0 +1,27 @@
+name: Build Template
+on:
+  workflow_call:
+    inputs: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.0
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-dotnet@v5.4.0
+        with:
+          global-json-file: global.json
+          # Runtimes for the net8.0/net9.0 test runs (the SDK comes from global.json)
+          dotnet-version: |
+            8.x
+            9.x
+      - run: chmod +x ./build.sh
+      - run: ./build.sh BuildPackAll
+      - if: always()
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: build-output
+          path: .nuke/temp/output
+          if-no-files-found: warn
