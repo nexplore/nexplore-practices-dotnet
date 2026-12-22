@@ -5,6 +5,7 @@ The versioning of Nexplore.Practices is not bound to specific release policies o
 All packages from this repository are released in sync, even if certain packages have not changed.
 You can track changes in the [GitHub release notes](https://github.com/nexplore/nexplore-practices-dotnet/releases).
 This simplifies the reasoning regarding compatibility between the different packages.
+The Angular packages (`@nexplore/practices-*`) are versioned and released independently in the [nexplore-practices](https://github.com/nexplore/nexplore-practices) repository.
 
 ## Version Format
 
@@ -22,7 +23,7 @@ To allow consuming projects to keep up with newer versions of Nexplore.Practices
 
 If this is not possible or we want to drop support for an older version, this results in a breaking change and an imminent major version bump.
 
-**Notice:** We used this approach only partially up to version 10 of Nexplore.Practices. The following approach regarding .NET is our goal that we will try to implement for the future, but we will have to learn if this is a feasible approach.
+**Notice:** The approach regarding .NET described below is our goal.
 
 ### .NET
 
@@ -44,7 +45,7 @@ Frameworks from Microsoft like Microsoft.Extensions.DependencyInjection target s
 
 Libraries like Entity Framework are pinned to specific .NET versions (EF Core 8 needs .NET 8 and so on).
 To allow multiple targets, we need to refer to compatible versions of Entity Framework Core per .NET version.
-Code in Nexplore.Practices.EntityFramwork should only directly use features that are compatible between all referenced versions. If a feature is important enough, one can consider using version symbols to handle things differently based on version. But this should be used sparingly to keep things simpler.
+Code in Nexplore.Practices.EntityFramework should only directly use features that are compatible between all referenced versions. If a feature is important enough, one can consider using version symbols to handle things differently based on version. But this should be used sparingly to keep things simpler.
 
 ## Best Practices
 

@@ -16,6 +16,7 @@ Please navigate to the specific feature for more information.
 - [Validation](./Practices.EntityFramework/Validation.md)
 - [Data Generation](./Practices.EntityFramework/DataGeneration.md)
 - [Data Protection](./Practices.EntityFramework/DataProtection.md)
+- [Audit History](./Practices.EntityFramework/AuditHistory.md)
 
 ## Practices.File
 
@@ -33,6 +34,10 @@ Please navigate to the specific feature for more information.
 ## Practices.Syncfusion.Excel
 
 - [Installation](./Practices.Syncfusion.Excel/Installation.md)
+
+## Practices.Syncfusion.Pdf
+
+- [PDF Reports](../src/Nexplore.Practices.Syncfusion.Pdf/README.md)
 
 ## Practices.Web
 

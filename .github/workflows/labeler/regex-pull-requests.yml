@@ -2,7 +2,7 @@
 # Used by .github/workflows/labeler.yaml via github/issue-labeler.
 # See: https://github.com/github/issue-labeler
 #
-# These labels drive the Release notes categories in .github/release.yml.
+# These labels drive the Release notes categories in .github/release-draft-config.yml.
 #
 # Keep labels in ascending alphabetical order.
 

@@ -13,7 +13,7 @@ The documentation for Practices can be found [here](./docs/Documentation.md).
 The following packages are available:
 
 - [Nexplore.Practices.CommandLine](./src/Nexplore.Practices.CommandLine/) - System.CommandLine DI enabling extension
-- [Nexplore.Practices.CommandLine.Code](./src/Nexplore.Practices.CommandLine.Code/) - Practices.CommandLine extensions for code generation/manupulation extensions to
+- [Nexplore.Practices.CommandLine.Code](./src/Nexplore.Practices.CommandLine.Code/) - Practices.CommandLine extensions for code generation/manipulation extensions to
 - [Nexplore.Practices.CommandLine.Database](./src/Nexplore.Practices.CommandLine.Database/) - Practices.CommandLine extensions for database management
 - [Nexplore.Practices.Configuration](./src/Nexplore.Practices.Configuration/) - Configuration utilities
 - [Nexplore.Practices.Core](./src/Nexplore.Practices.Core/) - Core utilities and base functionality

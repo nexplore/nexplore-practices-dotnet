@@ -73,8 +73,8 @@ Rate by impact on a typical consuming application that uses the component as doc
 - **Low**: defense-in-depth improvements, or issues that require the trusted application developer to misuse an
   API in an unusual way.
 
-Behavior that only exists when a developer deliberately opts into an unsafe option (e.g. `treatMessageAsHtml`
-with unsanitized user input, `IncludeFullExceptionDetails` in production) is at most Low, unless the
+Behavior that only exists when a developer deliberately opts into an unsafe option (e.g.
+`IncludeFullExceptionDetails` in production) is at most Low, unless the
 documentation or defaults steer developers into it.
 
 ## Reports and patches
